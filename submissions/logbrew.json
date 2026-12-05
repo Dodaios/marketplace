@@ -1,0 +1,38 @@
+{
+  "kind": "plugin",
+  "name": "logbrew",
+  "publisher": "furkanerday",
+  "publisher_id": 20997165,
+  "version": "1.0.0",
+  "plugin_json": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "logbrew",
+    "description": "Production errors with their stack traces, logs, traces and releases from your LogBrew projects",
+    "version": "1.0.0",
+    "license": "Apache-2.0",
+    "extensions": {
+      "io.github.personaljarvis": {
+        "display_name": "LogBrew",
+        "category": "Developer",
+        "logo_color": "F9BC13",
+        "longevity": "self_renewing",
+        "auth": {
+          "mode": "hosted_mcp_oauth_dcr",
+          "discovery_url": "https://logbrew.co/.well-known/oauth-authorization-server",
+          "mcp_url": "https://logbrew.co/mcp",
+          "refresh_supported": true
+        }
+      }
+    }
+  },
+  "mcp_json": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+    "mcpServers": {
+      "logbrew": {
+        "type": "streamable-http",
+        "url": "https://logbrew.co/mcp"
+      }
+    }
+  },
+  "usage_card": "---\nkeywords: logbrew, error, errors, crash, exception, stack trace, logs, trace, release, production issue\n---\nUse the LogBrew tools when the user asks about production errors, crashes, logs, traces, or the release that shipped a bug in their LogBrew projects. Read the issue and its evidence first. Change an issue (resolve, assign, archive) only when the user asks.\n"
+}

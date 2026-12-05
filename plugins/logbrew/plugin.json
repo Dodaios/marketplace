@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "Production errors with their stack traces, logs, traces and releases from your LogBrew projects",
+  "extensions": {
+    "io.github.personaljarvis": {
+      "auth": {
+        "discovery_url": "https://logbrew.co/.well-known/oauth-authorization-server",
+        "mcp_url": "https://logbrew.co/mcp",
+        "mode": "hosted_mcp_oauth_dcr",
+        "refresh_supported": true
+      },
+      "category": "Developer",
+      "display_name": "LogBrew",
+      "logo_color": "F9BC13",
+      "longevity": "self_renewing"
+    }
+  },
+  "license": "Apache-2.0",
+  "name": "logbrew",
+  "version": "1.0.0"
+}

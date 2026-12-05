@@ -6,6 +6,13 @@
     "publisher_id": 226271791,
     "version": "1.0.0"
   },
+  "logbrew": {
+    "kind": "plugin",
+    "published_at": "2026-12-05T21:49:21Z",
+    "publisher": "furkanerday",
+    "publisher_id": 20997165,
+    "version": "1.0.0"
+  },
   "sentry": {
     "kind": "plugin",
     "published_at": "2026-08-12T15:01:23Z",

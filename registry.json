@@ -1,4 +1,11 @@
 {
+  "giky-shot-budget-audit": {
+    "kind": "skill",
+    "published_at": "2026-12-08T01:33:18Z",
+    "publisher": "shisan12323",
+    "publisher_id": 175519644,
+    "version": "1.0.0"
+  },
   "humanizer": {
     "kind": "skill",
     "published_at": "2026-08-23T07:16:10Z",

@@ -20,6 +20,13 @@
     "publisher_id": 20997165,
     "version": "1.0.0"
   },
+  "postgale": {
+    "kind": "skill",
+    "published_at": "2026-12-19T01:54:58Z",
+    "publisher": "manuarraya",
+    "publisher_id": 74330163,
+    "version": "1.0.0"
+  },
   "sentry": {
     "kind": "plugin",
     "published_at": "2026-08-12T15:01:23Z",

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "Check if ChatGPT, Claude, Perplexity, or Gemini recommend your brand, compare visibility against competitors, and see which sources AI cites. Connects to Plinda's remote MCP server.",
+  "extensions": {
+    "io.github.personaljarvis": {
+      "auth": {
+        "discovery_url": "https://app.plinda.com/.well-known/oauth-authorization-server",
+        "mcp_url": "https://app.plinda.com/mcp",
+        "mode": "hosted_mcp_oauth_dcr",
+        "refresh_supported": true
+      },
+      "category": "Marketing",
+      "display_name": "Plinda",
+      "longevity": "self_renewing"
+    }
+  },
+  "homepage": "https://plinda.com/en/mcp/",
+  "license": "MIT",
+  "name": "plinda",
+  "repository": "https://github.com/plindacom/plinda-mcp",
+  "version": "1.0.0"
+}

@@ -1,0 +1,53 @@
+{
+  "kind": "plugin",
+  "name": "plinda",
+  "publisher": "manuarraya",
+  "publisher_id": 74330163,
+  "version": "1.0.0",
+  "plugin_json": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "plinda",
+    "description": "Check if ChatGPT, Claude, Perplexity, or Gemini recommend your brand, compare visibility against competitors, and see which sources AI cites. Connects to Plinda's remote MCP server.",
+    "version": "1.0.0",
+    "license": "MIT",
+    "homepage": "https://plinda.com/en/mcp/",
+    "repository": "https://github.com/plindacom/plinda-mcp",
+    "extensions": {
+      "io.github.personaljarvis": {
+        "display_name": "Plinda",
+        "category": "Marketing",
+        "longevity": "self_renewing",
+        "auth": {
+          "mode": "hosted_mcp_oauth_dcr",
+          "discovery_url": "https://app.plinda.com/.well-known/oauth-authorization-server",
+          "mcp_url": "https://app.plinda.com/mcp",
+          "refresh_supported": true
+        }
+      }
+    }
+  },
+  "mcp_json": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+    "mcpServers": {
+      "plinda": {
+        "type": "streamable-http",
+        "url": "https://app.plinda.com/mcp"
+      }
+    }
+  },
+  "skills": [
+    {
+      "name": "ai-visibility-check",
+      "skill_md": "---\nname: ai-visibility-check\ndescription: \"Check whether AI assistants recommend a business or brand, who they name instead, and which sites they cite. Use when someone asks if ChatGPT, Claude, Gemini or Perplexity mention their business, or how they compare with competitors in AI answers.\"\n---\n\n# AI visibility check\n\nThis skill uses the Plinda remote MCP server at https://app.plinda.com/mcp. The tools below need the person to sign in to Plinda.\n\n## When to use\n\n- \"Does ChatGPT recommend my business?\"\n- \"Who do AI assistants name instead of us?\"\n- \"How visible is our brand in AI answers compared with competitors?\"\n\n## Steps\n\nFirst call `list_brands` to see whether the business is already a tracked brand.\n\n### Any website\n\n1. Call `check_ai_visibility` with `website`. Add `country` and `what_it_does` if the person has given them. The check asks 10 questions the business's customers would ask, on ChatGPT, Gemini, Perplexity and AI Overviews.\n2. The check takes about ten minutes. If the status is `in_progress`, tell the person and call `get_ai_visibility_check` later with the `check_id`.\n3. Read the result: how many answers name the business, by AI assistant, who they name instead, the sites they cite, and where to start.\n\nThe limit is one new check a month per person and one per website. Asking again returns the same check, so do not present it as a new measurement.\n\n### A tracked brand\n\n1. Choose the brand from `list_brands`. Pass it as `brand` in the next calls; it can be left out when there is only one.\n2. Call `get_ai_visibility_report` for how often each AI assistant names the brand, against competitors and the previous period.\n3. Call `list_brand_mentions` for the results on each tracked question and the competitor named most instead.\n4. Call `list_competitors` for tracked competitors and other names AI engines use.\n5. Optionally, call `get_ai_answers_to_prompt` to see what each AI engine answered to one question, which pages it cited and which searches it ran.\n\n## Approvals\n\nThe tools in this skill do not change a live website. If any Plinda tool returns an `approval_url`, give it to the person. Requests expire after 24 hours, and an agent cannot approve for the person.\n\n## Report\n\n- Start with the answer: whether AI assistants name the business, and in how many answers.\n- Then show results by assistant, who is named instead, the cited sites, and where to start.\n- Use only figures Plinda returns. Name the assistants covered.\n- If data is missing or a check is still running, say so. Do not treat missing data as zero.\n"
+    },
+    {
+      "name": "seo-geo-audit",
+      "skill_md": "---\nname: seo-geo-audit\ndescription: \"Audit how ready a website is for AI answers (GEO/AEO): crawler access, llms.txt, AI visibility, cited sites and wrong claims. Use when someone asks whether AI can read their site, or what to fix to appear in AI answers.\"\n---\n\n# SEO and GEO audit\n\nThis skill uses the Plinda remote MCP server at https://app.plinda.com/mcp. `check_ai_crawlers` works on any website without signing in. The other tools need sign-in and a tracked brand.\n\n## When to use\n\n- \"Can AI crawlers read my site?\"\n- \"Audit my site for AI search.\"\n- \"What should I fix first to appear in AI answers?\"\n\n## Steps\n\n1. Call `check_ai_crawlers` for the website. It shows which AI crawlers may read the site according to robots.txt, and whether the site has an llms.txt.\n2. If the person is signed in, call `list_brands` and choose the brand. If the site is not a tracked brand, report the crawler results and say the remaining steps need one.\n3. Call `get_robots_and_llms_txt` for the brand's robots.txt, llms.txt and IndexNow state. If a file is unreadable, say that; do not claim it is missing.\n4. Call `get_ai_visibility_report` for how often AI assistants name the brand, against competitors.\n5. Call `list_sites_ai_cites` for the sites AI engines cite in the category's answers.\n6. Call `find_wrong_ai_claims` for wrong or negative claims and the sites that repeat them. Call something a wrong fact only if Plinda lists it as one.\n7. Call `get_next_steps` for what to do now, in order, and why.\n\n## Reading crawler results\n\nSome AI crawlers fetch pages to answer people's questions. Others collect content for training models. Blocking the first kind can keep a site out of AI answers; blocking the second is a separate choice for the site owner. Use the purpose Plinda gives for each blocked bot, and do not assume every block is a mistake.\n\n## Approvals\n\n- `allow_ai_crawlers_in_robots_txt` and `publish_llms_txt` change the live site. Use them only if the person asks for the change.\n- Both always wait for the person's approval. Give them the `approval_url` from the tool answer.\n- Requests expire after 24 hours. An agent cannot approve for the person.\n- Do not say a change is live while its request is pending.\n\n## Report\n\n- Group findings into crawler access, visibility, cited sites and wrong claims, then list the next steps in the order Plinda gives.\n- Use only figures Plinda returns.\n- Say when data is missing or a step could not run. Do not treat missing data as zero.\n- robots.txt states what crawlers are allowed to read. It does not prove that they visited or that an assistant will cite the site.\n"
+    },
+    {
+      "name": "keyword-research",
+      "skill_md": "---\nname: keyword-research\ndescription: \"Find the questions and topics a brand should track or write about to appear in AI answers. Use when someone asks for keyword ideas, prompts to track, content gaps against competitors, or what to write next.\"\n---\n\n# Keyword and question research\n\nThis skill uses the Plinda remote MCP server at https://app.plinda.com/mcp. The tools below need the person to sign in to Plinda and have a tracked brand.\n\n## When to use\n\n- \"Which questions should we track?\"\n- \"Where do competitors show up in AI answers and we don't?\"\n- \"What should we write next?\"\n\n## Steps\n\n1. Call `list_brands` and choose the brand. It can be left out of later calls when there is only one.\n2. Call `list_brand_mentions` to see the questions already tracked, how many answers name the brand, and the competitor named most instead.\n3. Call `list_competitors` for tracked competitors and other names AI engines use.\n4. Call `suggest_prompts` for new questions based on data the brand already has: Google searches from Search Console when connected, and searches AI engines ran in answers that name a competitor and not the brand. It costs nothing and adds nothing.\n5. Call `list_content_opportunities` for topics where competitors show up and the brand does not, with impact, searches per month and market.\n6. Remove questions that are already tracked, show the person a short list, and ask which ones to add.\n7. Call `add_prompt` for each question the person chooses.\n8. If the existing opportunities are not enough, ask the person before calling `find_new_content_opportunities`. It buys search data, needs a person's approval, and Plinda waits a day between runs.\n9. If the person wants content for an opportunity, call `write_page_for_ai_answers`. It drafts a page or article from facts the person confirmed. Ask them to review the draft.\n\n## Approvals\n\n- `add_prompt` runs directly only if the person allowed this agent to make changes. Otherwise it creates an approval request.\n- `find_new_content_opportunities` needs approval from a person.\n- When a tool returns an `approval_url`, give it to the person. Requests expire after 24 hours, and an agent cannot approve for them.\n- Do not say a question was added or a search was run while its request is pending.\n\n## Report\n\n- List questions to track and topics to write about separately, with the reason for each.\n- Include impact, searches per month and market when Plinda returns them.\n- Use only figures Plinda returns. Do not estimate search volume.\n- Say when data is missing, for example when Search Console is not connected. Do not treat missing data as zero.\n"
+    }
+  ],
+  "usage_card": "---\nkeywords: plinda, ai visibility, geo, aeo, seo, ai search, brand mentions, chatgpt, perplexity, citations, llms.txt\n---\nUse the Plinda tools when the user asks whether ChatGPT, Claude, Gemini, Perplexity or other AI assistants recommend a brand, who they name instead, which sites AI cites, whether AI crawlers can read a site, or which questions to track. Report only figures Plinda returns. Changes to a live website or paid lookups wait for the person's approval.\n"
+}

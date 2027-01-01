@@ -1,0 +1,38 @@
+{
+  "kind": "plugin",
+  "name": "claude-mem",
+  "publisher": "ajsai47",
+  "publisher_id": 251760221,
+  "version": "1.0.0",
+  "plugin_json": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    "name": "claude-mem",
+    "version": "1.0.0",
+    "description": "Persistent cross-session memory for AI coding agents via progressive search, timeline context, and saved observations",
+    "license": "Apache-2.0",
+    "extensions": {
+      "io.github.personaljarvis": {
+        "display_name": "Claude-Mem",
+        "category": "Developer",
+        "logo_color": "0F172A",
+        "longevity": "self_renewing",
+        "auth": {
+          "mode": "hosted_mcp_oauth_dcr",
+          "mcp_url": "https://cmem.ai/api/mcp",
+          "discovery_url": "https://cmem.ai/.well-known/oauth-authorization-server",
+          "refresh_supported": true
+        }
+      }
+    }
+  },
+  "mcp_json": {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+    "mcpServers": {
+      "claude-mem": {
+        "type": "streamable-http",
+        "url": "https://cmem.ai/api/mcp"
+      }
+    }
+  },
+  "usage_card": "---\nkeywords: memory, remember, recall, past session, prior decision, architecture decision, claude-mem, cmem\n---\nUse Claude-Mem to recall prior project decisions, debugging fixes, and session context before re-investigating from scratch. Follow progressive recall: call search first for a compact index, inspect timeline around relevant hits, and call get_observations only for selected IDs. Save durable preferences or verified fixes with save_memory only when appropriate, and never store secrets or credentials.\n"
+}
